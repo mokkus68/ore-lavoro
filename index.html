@@ -65,7 +65,7 @@ tfoot td{font-weight:700}
 </head>
 <body>
 <main>
-<h1>⏱️ Straordinari e Reperibilità <span class="ver">v1.0.6</span></h1>
+<h1>⏱️ Straordinari e Reperibilità <span class="ver">v1.0.7</span></h1>
 <div class="tabs">
   <button id="t0" class="on">Inserisci</button>
   <button id="t1">Mese</button>
@@ -218,13 +218,13 @@ function tm(s){var p=String(s).split(":");return +p[0]*60+ +p[1]}
 function alloc(){
   if(AC)return AC; AC={}; var cnt={},INT=data.filter(function(x){return x.t===2}).map(function(x){return [atm(x.d,x.a)/60000,atm(x.e,x.b)/60000]});
   data.slice().sort(function(x,y){var a=x.d+x.a,b=y.d+y.a;return a<b?-1:a>b?1:0}).forEach(function(e){
-    var n=dur(e),sm=tm(e.a),ns=tm(cfg.ns),ne=tm(cfg.ne),r=[0,0,0,0],lo=[0,0,0,0],fc={},dk={},str=(e.t===0||e.t===2),sk=(e.t===1&&cfg.excl!==false),b0=atm(e.d,e.a)/60000;
+    var n=dur(e),sm=tm(e.a),ns=tm(cfg.ns),ne=tm(cfg.ne),r=[0,0,0,0],lo=[0,0,0,0],fc={},dk={},str=(e.t===0||e.t===2||e.t===3),sk=(e.t===1&&cfg.excl!==false),b0=atm(e.d,e.a)/60000;
     for(var i=0;i<n;i++){
       var tt=sm+i,di=Math.floor(tt/1440),mo=tt%1440;
       if(dk[di]===undefined){dk[di]=new Date(Date.parse(e.d+"T12:00:00Z")+di*86400000).toISOString().slice(0,10);fc[di]=isFest(dk[di])?2:0}
       var night=ns>ne?(mo>=ns||mo<ne):(mo>=ns&&mo<ne),bi=fc[di]+(night?1:0);
       if(sk&&INT.some(function(q){var a=b0+i;return a>=q[0]&&a<q[1]}))continue;r[bi]++;
-      if(str){var c=cnt[dk[di]]||0;cnt[dk[di]]=c+1;if(c>=120)lo[bi]++}
+      if(str){var ck=(e.t===3?"g":"s")+dk[di],c=cnt[ck]||0;cnt[ck]=c+1;if(c>=120)lo[bi]++}
     }
     r.L=lo;AC[e.id]=r;
   });
