@@ -65,7 +65,7 @@ tfoot td{font-weight:700}
 </head>
 <body>
 <main>
-<h1>⏱️ Straordinari e Reperibilità <span class="ver">v1.0.7</span></h1>
+<h1>⏱️ Straordinari e Reperibilità <span class="ver">v1.0.8</span></h1>
 <div class="tabs">
   <button id="t0" class="on">Inserisci</button>
   <button id="t1">Mese</button>
@@ -148,7 +148,7 @@ tfoot td{font-weight:700}
   <div class="card sc">
     <b>Tariffe dopo le prime 2 ore del giorno (€/h)</b>
     <table id="rt2" style="margin-top:8px"></table>
-    <div class="msg">Valgono per le ore di straordinario che superano le prime 2 della stessa giornata. Se lasci vuoto vale la tariffa sopra.</div>
+    <div class="msg">Valgono per le ore di straordinario e di guida che superano le prime 2 della stessa giornata. Se lasci vuoto vale la tariffa sopra.</div>
   </div>
   <div class="card">
     <b>Riposo dopo straordinario in reperibilità</b>
@@ -260,7 +260,7 @@ function buildRates(){
 }
 function buildRates2(){
   var h='<thead><tr><th>Tipo</th><th>Diu.</th><th>Nott.</th><th>Fest.</th><th>F+N</th></tr></thead><tbody>';
-  [0,2].forEach(function(t){h+='<tr><td>'+TN[t]+'</td>';for(var b=0;b<4;b++)h+='<td><input data-t="'+t+'" data-b="'+b+'" inputmode="decimal" style="padding:6px 4px;text-align:right;min-width:54px" value="'+(+cfg.r2[t][b]?String(cfg.r2[t][b]).replace(".",","):"")+'"><small class="pc">'+pctTxt(t,cfg.r2[t][b])+'</small></td>';h+='</tr>'});
+  [0,2,3].forEach(function(t){h+='<tr><td>'+TN[t]+'</td>';for(var b=0;b<4;b++)h+='<td><input data-t="'+t+'" data-b="'+b+'" inputmode="decimal" style="padding:6px 4px;text-align:right;min-width:54px" value="'+(+cfg.r2[t][b]?String(cfg.r2[t][b]).replace(".",","):"")+'"><small class="pc">'+pctTxt(t,cfg.r2[t][b])+'</small></td>';h+='</tr>'});
   $("rt2").innerHTML=h+'</tbody>';
 }
 var RMAP={};
